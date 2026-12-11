@@ -1,5 +1,37 @@
 import Layout from '../components/layout';
 
+function ExternalLink({ href, label }) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} title={label}>
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+        strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M4 12 12 4M5 4h7v7" />
+      </svg>
+      <style jsx>{`
+        a {
+          display: inline-grid;
+          place-items: center;
+          width: 24px;
+          height: 24px;
+          vertical-align: middle;
+          border-radius: 4px;
+          color: #666;
+        }
+
+        a:hover, a:focus-visible {
+          color: #1a1a1a;
+          background: #f0f0f0;
+        }
+
+        a:focus-visible {
+          outline: 2px solid currentColor;
+          outline-offset: 2px;
+        }
+      `}</style>
+    </a>
+  );
+}
+
 export default function Index() {
   return (
     <Layout>
@@ -13,13 +45,37 @@ export default function Index() {
           <div className="text-section">
             <h1>Amir Amangeldi</h1>
             <p className="bio">
-              Experienced software engineer, currently pursuing a joint MS Engineering + MBA degree at Harvard.
+              Hi! My name is Amir, and I am an experienced software engineer who works on meaningful applications of AI (not slop!).
             </p>
+            <div className="bio">
+              <p>I am a graduate of the joint MBA + MS Engineering degree at Harvard, where I had the privilege of working with brilliant people on exciting projects such as:</p>
+              <ul className="work">
+                <li>
+                  Noodles, a visualization engine to help vibe coders understand AI-generated code. <ExternalLink href="https://github.com/unslop-xyz/noodles" label="View the Unslop visualization engine on GitHub" />
+                </li>
+                <li>
+                  Memradio, a hardware radio with a mobile app for sharing pictures and voice messages with older loved ones. <ExternalLink href="https://www.hbs.edu/mba/blog/msmba-tvi" label="Read about Memradio on the Harvard Business School blog" />
+                </li>
+                <li>
+                  Easy Data Deletion, an open-source tool that automates deletion requests to data brokers. <ExternalLink href="https://github.com/aamangeldi/easy-data-deletion" label="View Easy Data Deletion on GitHub" />
+                </li>
+              </ul>
+            </div>
+            <div className="bio">
+              <p>While at Harvard, I also had a chance to do some AI research:</p>
+              <ul className="work">
+                <li>
+                  Investigating how LLMs make ethical and cooperative decisions as individuals and in groups.{' '}
+                  <ExternalLink href="https://boazbk.github.io/mltheoryseminar/student_projects/final_papers_and_posters/papers/moral-choice-and-collective-reasoning-cs2881_-_Amir_Amangeldi.pdf" label="Read the moral choice and collective reasoning paper (PDF)" />
+                </li>
+                <li>
+                  Reproducing scalable data extraction from retrieval-augmented generation systems.{' '}
+                  <ExternalLink href="https://github.com/aamangeldi/spill-the-beans" label="View Spill the Beans on GitHub" />
+                </li>
+              </ul>
+            </div>
             <p className="bio">
-              Previously worked at Twitch (most recently on machine learning infrastructure), Amazon, and EverQuote. Studied computer science and economics at Middlebury.
-            </p>
-            <p className="bio">
-              Lately, I've been exploring how AI is changing real-world software engineering workflows: <a href="https://unslop.xyz/blog" target="_blank" rel="noopener noreferrer">unslop.xyz/blog</a>
+              Prior to grad school, I worked at Twitch (most recently on machine learning infrastructure), Amazon, and EverQuote, and I studied computer science and economics at Middlebury College.
             </p>
             <div className="links">
               <a href="https://github.com/aamangeldi" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -34,20 +90,16 @@ export default function Index() {
 
       <style jsx>{`
         .container {
-          max-width: 800px;
+          max-width: 1004px;
           margin: 0 auto;
-          padding: 2rem;
-          min-height: 100vh;
-          display: flex;
-          align-items: center;
+          padding: 4rem 2rem;
           box-sizing: border-box;
         }
 
         .content-wrapper {
           display: flex;
           align-items: center;
-          gap: 4rem;
-          width: 100%;
+          gap: 4.5rem;
         }
 
         .profile-section {
@@ -55,8 +107,8 @@ export default function Index() {
         }
 
         .profile-photo img {
-          width: 160px;
-          height: 160px;
+          width: 240px;
+          height: 240px;
           border-radius: 50%;
           object-fit: cover;
         }
@@ -79,8 +131,20 @@ export default function Index() {
           font-size: 1.125rem;
           line-height: 1.6;
           color: #4a4a4a;
-          margin-bottom: 0.75rem;
-          max-width: none;
+          margin: 0 0 1rem;
+        }
+
+        .bio p {
+          margin: 0;
+        }
+
+        .work {
+          margin: 0.5rem 0 0;
+          padding-left: 1.25rem;
+        }
+
+        .work li + li {
+          margin-top: 0.375rem;
         }
 
         .links {
@@ -134,22 +198,17 @@ export default function Index() {
         @media (max-width: 768px) {
           .container {
             padding: 2rem 1.5rem;
-            min-height: 100vh;
-            align-items: center;
           }
 
           .content-wrapper {
             flex-direction: column;
-            gap: 2rem;
-            text-align: center;
-          }
-
-          .text-section {
-            text-align: center;
+            align-items: center;
+            gap: 1.5rem;
           }
 
           h1 {
             font-size: 2rem;
+            text-align: center;
           }
 
           .bio {
